@@ -59,7 +59,7 @@ import kotlinx.coroutines.withContext
 data class MediaItem(val uri: Uri, val date: Long, val isVideo: Boolean)
 
 @Composable
-fun GalleryScreen(onBack: () -> Unit) {
+fun GalleryScreen(onBack: () -> Unit, onEdit: (Uri) -> Unit = {}) {
     val context = LocalContext.current
     val permission = remember { requiredReadPermission() }
     var hasPermission by remember { mutableStateOf(hasReadPermission(context, permission)) }
@@ -100,7 +100,12 @@ fun GalleryScreen(onBack: () -> Unit) {
     selected?.let { item ->
         AlertDialog(
             onDismissRequest = { selected = null },
-            confirmButton = { TextButton(onClick = { shareMedia(context, item) }) { Icon(Icons.Rounded.Share, null); Text(" Bagikan") } },
+            confirmButton = {
+                Row {
+                    if (!item.isVideo) TextButton(onClick = { val u = item.uri; selected = null; onEdit(u) }) { Text("Edit") }
+                    TextButton(onClick = { shareMedia(context, item) }) { Icon(Icons.Rounded.Share, null); Text(" Bagikan") }
+                }
+            },
             dismissButton = {
                 Row {
                     TextButton(onClick = { pendingDelete = item }) { Icon(Icons.Rounded.Delete, null); Text(" Hapus") }

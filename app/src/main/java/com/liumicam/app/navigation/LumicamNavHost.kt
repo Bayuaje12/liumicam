@@ -13,13 +13,17 @@ import androidx.compose.ui.unit.dp
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import android.net.Uri
 import com.liumicam.feature.camera.CameraScreen
+import com.liumicam.feature.editor.EditorScreen
 import com.liumicam.feature.gallery.GalleryScreen
 
 object Routes {
     const val CAMERA = "camera"
     const val GALLERY = "gallery"
     const val SETTINGS = "settings"
+    const val EDITOR = "editor/{uri}"
+    fun editor(uri: String) = "editor/${Uri.encode(uri)}"
 }
 
 @Composable
@@ -32,7 +36,11 @@ fun LumicamNavHost() {
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) }
             )
         }
-        composable(Routes.GALLERY) { GalleryScreen(onBack = { navController.popBackStack() }) }
+        composable(Routes.GALLERY) { GalleryScreen(onBack = { navController.popBackStack() }, onEdit = { uri -> navController.navigate(Routes.editor(uri.toString())) }) }
+        composable(Routes.EDITOR) { backStackEntry ->
+            val uri = backStackEntry.arguments?.getString("uri")?.let { Uri.decode(it) } ?: ""
+            EditorScreen(photoUri = uri, onBack = { navController.popBackStack() })
+        }
         composable(Routes.SETTINGS) { PlaceholderScreen("Settings", "Pengaturan kamera akan diimplementasikan pada fase berikutnya.") }
     }
 }

@@ -41,7 +41,18 @@ Status legend: IMPLEMENTED (code) / BUILD VERIFIED / UNIT TESTED / DEVICE TESTED
 | Long Exposure | PARTIAL / HARDWARE DEPENDENT | Capability checks present; no fake blur; dedicated capture mode not complete |
 | Pro Camera | IMPLEMENTED (partial) / UNIT TESTED (logic) | ISO/Shutter/Focus/WB via Camera2 Interop when supported; EV retained; reset Auto |
 
-## Not Implemented (Phase 4+)
+## Phase 4 - LUMI EDIT
+| Area | Status | Notes |
+|---|---|---|
+| Editor open from Gallery/MediaStore | IMPLEMENTED | Route + Edit button |
+| Crop/rotate/flip | IMPLEMENTED (basic) | Aspect crop center; interactive crop/perspective belum |
+| Adjustments 10 sliders | IMPLEMENTED (basic) | Real processing, commit on release |
+| Filters 9 + intensity | IMPLEMENTED | ColorMatrix blend |
+| Before/After | IMPLEMENTED | Toggle compare |
+| Undo/Redo/Reset | IMPLEMENTED | In-memory history |
+| Export JPEG | IMPLEMENTED | `Pictures/LUMICAM/Edited`, MediaStore, background |
+
+## Not Implemented (Phase 5+)
 - Video recording, slow motion, timelapse, stabilization.
 - Portrait, Night, Cinematic real implementations.
 - LUMI EDIT, filters, AI object eraser.

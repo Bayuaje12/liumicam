@@ -19,6 +19,9 @@
 ## Phase 3 Unit Tests (CI)
 - `Phase3LogicTest`: horizon roll/level, burst cycle/guards, histogram, focus peaking threshold, ISO/shutter/focus clamp, WB filter, long exposure capability fallback.
 
+## Phase 4 Unit Tests (CI)
+- `EditorLogicTest`: clamp, filter intensity, crop geometry, rotate/flip, undo/redo/reset, export name.
+
 ## Device Tests (NOT TESTED)
 | Test | Status | Notes |
 |---|---|---|

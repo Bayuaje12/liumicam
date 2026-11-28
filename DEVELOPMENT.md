@@ -15,6 +15,11 @@
 - `feature-gallery`: LUMI VAULT MediaStore gallery.
 - `feature-*` lainnya: scaffold fase berikutnya.
 
+## Phase 4 Notes
+- Editor preview is downsampled; export renders at higher resolution.
+- Avoid full-bitmap history; history stores state, not bitmaps.
+- Original files are never overwritten; exports go to Pictures/LUMICAM/Edited.
+
 ## Phase 3 Notes
 - Advanced features are capability-gated; unsupported controls must be hidden or clearly marked.
 - ImageAnalysis is throttled and should be toggled off when not needed.

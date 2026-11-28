@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.0-phase4] - 2026-11-28
+### Added
+- LUMI EDIT basic editor: open from gallery, zoom/pan preview, adjustments, filters with intensity, crop aspect/rotate/flip, before/after, undo/redo/reset, export to `Pictures/LUMICAM/Edited`.
+- `EditorLogicTest` and `docs/PHASE4_REPORT.md`.
+- CI runs feature-editor unit tests.
+
+### Known Limitations
+- Interactive crop/perspective correction not complete.
+- Pixel-processing effects can be slow on large photos.
+- EXIF preservation/exit-confirmation incomplete.
+
+
 ## [0.3.0-phase3] - 2026-11-28
 ### Added
 - Horizon level overlay using device sensors (lifecycle-aware).
