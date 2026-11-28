@@ -79,6 +79,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.max
 import kotlin.math.min
+import java.io.OutputStream
 import kotlin.math.roundToInt
 
 private enum class Tool { ADJUST, FILTER, CROP }
@@ -323,10 +324,10 @@ private fun applyHighlightsShadows(src: Bitmap, highlights: Float, shadows: Floa
     src.getPixels(pixels,0,w,0,0,w,h)
     for (i in pixels.indices) {
         val c = pixels[i]; val a = c ushr 24; var r=(c shr 16) and 255; var g=(c shr 8) and 255; var bl=c and 255
-        val lum = (0.299*r + 0.587*g + 0.114*bl) / 255f
+        val lum = (0.299*r.toDouble() + 0.587*g.toDouble() + 0.114*bl.toDouble()) / 255.0
         val factor = when {
-            lum > 0.6f -> 1f + highlights * (lum - 0.6f) / 0.4f
-            lum < 0.4f -> 1f + shadows * (0.4f - lum) / 0.4f
+            lum > 0.6 -> 1f + highlights * ((lum - 0.6) / 0.4).toFloat()
+            lum < 0.4 -> 1f + shadows * ((0.4 - lum) / 0.4).toFloat()
             else -> 1f
         }
         r = (r*factor).roundToInt().coerceIn(0,255); g=(g*factor).roundToInt().coerceIn(0,255); bl=(bl*factor).roundToInt().coerceIn(0,255)
