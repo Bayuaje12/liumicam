@@ -13,6 +13,7 @@ android {
 }
 dependencies {
     implementation(project(":core-ui"))
+    implementation(project(":core-camera"))
     implementation(project(":core-data"))
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.ui)
@@ -20,12 +21,9 @@ dependencies {
     implementation(libs.androidx.ui.tooling.preview)
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
+    implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.lifecycle.runtime.compose)
     implementation(libs.androidx.lifecycle.viewmodel.compose)
-    debugImplementation(libs.androidx.ui.tooling)
-}
-dependencies {
-    implementation(project(":core-camera"))
     implementation(libs.androidx.camera.core)
     implementation(libs.androidx.camera.camera2)
     implementation(libs.androidx.camera.lifecycle)
@@ -33,4 +31,5 @@ dependencies {
     implementation(libs.androidx.camera.view)
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.kotlinx.coroutines.guava)
+    debugImplementation(libs.androidx.ui.tooling)
 }
