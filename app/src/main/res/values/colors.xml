@@ -1,0 +1,8 @@
+<resources>
+    <color name="lumicam_black">#FF0B0D10</color>
+    <color name="lumicam_surface">#FF151A20</color>
+    <color name="lumicam_glass">#33FFFFFF</color>
+    <color name="lumicam_cyan">#FF7DE3FF</color>
+    <color name="lumicam_white">#FFF5F7FA</color>
+    <color name="ic_launcher_background">#FF0B0D10</color>
+</resources>

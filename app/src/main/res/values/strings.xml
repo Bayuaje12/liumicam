@@ -1,0 +1,6 @@
+<resources>
+    <string name="app_name">LUMICAM</string>
+    <string name="camera_permission_required">Izin kamera diperlukan untuk menggunakan LUMICAM.</string>
+    <string name="grant_permission">Berikan Izin</string>
+    <string name="open_settings">Buka Pengaturan</string>
+</resources>
