@@ -1,24 +1,36 @@
 # LUMICAM Testing
 
-## Environment Tested (this session)
+## Environment
 - Workspace: Termux Android aarch64, `/data/data/com.termux/files/home/liumicam`
 - Java: OpenJDK 25.0.5.1
-- Android SDK/Gradle: **NOT AVAILABLE** locally
+- Android SDK/Gradle lokal: **NOT AVAILABLE**
 
-## Verification Status
+## Automated / Static Verification
 | Test | Status | Evidence / Note |
 |---|---|---|
 | Workspace audit | PASS | Manual inspection |
-| Project files created | PASS | Files present in repo |
-| Kotlin/Gradle syntax sanity | NOT VERIFIED | No local Android SDK/Gradle build |
-| Debug APK build | BLOCKED | Missing Android SDK/build-tools in Termux; use GitHub Actions |
-| Camera preview on physical device | NOT TESTED | No device test run from this environment |
-| Permission flow on physical device | NOT TESTED | No device test run |
-| Unit tests | NOT RUN | Build environment unavailable |
+| Kotlin/Gradle syntax sanity lokal | NOT RUN | No local Android SDK/Gradle |
+| Feature-camera JVM unit tests | ADDED / NOT RUN LOCALLY | `CameraLogicTest` ditambahkan; butuh CI/SDK env |
+| Debug APK build (CI) | PENDING | Akan diverifikasi setelah push Phase 2 |
 
-## How to Verify
-1. Run GitHub Actions `Android Build`.
-2. Download `lumicam-debug-apk` artifact.
-3. Install on Android 12+ compatible device.
-4. Grant camera permission and confirm live preview.
-5. Switch front/rear camera and confirm preview rebinds.
+## Unit Test Coverage Added (Phase 2)
+- `CameraLogicTest`: flash cycle/capability mapping, timer cycle, zoom clamp/presets, EV clamp/format, capture guard.
+
+## Device Tests (NOT TESTED)
+| Test | Status | Notes |
+|---|---|---|
+| Camera preview fisik | NOT TESTED | Butuh perangkat Android |
+| Photo capture ke MediaStore | NOT TESTED | Verifikasi file di Pictures/LUMICAM |
+| Flash Auto/On/Off | NOT TESTED | Bergantung hardware flash |
+| Timer 3/5/10 + cancel | NOT TESTED | |
+| Grid 3x3 overlay | NOT TESTED | Pastikan tidak masuk foto |
+| Tap to focus indicator | NOT TESTED | |
+| Exposure compensation | NOT TESTED | Bergantung dukungan kamera |
+| Zoom preset/slider | NOT TESTED | |
+| Gallery read/share/delete | NOT TESTED | Perlu permission dan media nyata |
+
+## Cara Verifikasi
+1. Push ke GitHub, jalankan workflow **Android Build**.
+2. Unduh artifact `lumicam-debug-apk`.
+3. Instal di perangkat Android fisik.
+4. Uji checklist device tests di atas.

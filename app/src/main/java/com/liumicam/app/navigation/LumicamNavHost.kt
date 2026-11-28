@@ -14,6 +14,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.liumicam.feature.camera.CameraScreen
+import com.liumicam.feature.gallery.GalleryScreen
 
 object Routes {
     const val CAMERA = "camera"
@@ -31,7 +32,7 @@ fun LumicamNavHost() {
                 onOpenSettings = { navController.navigate(Routes.SETTINGS) }
             )
         }
-        composable(Routes.GALLERY) { PlaceholderScreen("Gallery", "LUMI VAULT akan diimplementasikan pada fase berikutnya.") }
+        composable(Routes.GALLERY) { GalleryScreen(onBack = { navController.popBackStack() }) }
         composable(Routes.SETTINGS) { PlaceholderScreen("Settings", "Pengaturan kamera akan diimplementasikan pada fase berikutnya.") }
     }
 }
