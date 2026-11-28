@@ -110,6 +110,7 @@ import com.liumicam.feature.camera.model.TimerMode
 import com.liumicam.feature.camera.model.canCapture
 import com.liumicam.feature.camera.model.canStartBurst
 import com.liumicam.feature.camera.model.clampEv
+import com.liumicam.feature.camera.model.clampFocusDistance
 import com.liumicam.feature.camera.model.clampIso
 import com.liumicam.feature.camera.model.clampShutterNs
 import com.liumicam.feature.camera.model.clampZoom
