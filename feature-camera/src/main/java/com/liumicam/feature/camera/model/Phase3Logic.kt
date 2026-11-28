@@ -5,8 +5,8 @@ import kotlin.math.atan2
 import kotlin.math.roundToInt
 
 fun horizonRollDegrees(ax: Float, ay: Float): Float {
-    // Roll from accelerometer: 0 when level, positive/negative when tilted.
-    val deg = Math.toDegrees(atan2(ax.toDouble(), ay.toDouble())).toFloat() - 90f
+    // Roll from accelerometer in degrees: 0 when device is level.
+    val deg = Math.toDegrees(atan2(ax.toDouble(), ay.toDouble())).toFloat()
     val normalized = ((deg + 180f) % 360f) - 180f
     return if (normalized > 180f) normalized - 360f else normalized
 }

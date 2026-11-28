@@ -55,13 +55,14 @@ class Phase3LogicTest {
     fun histogramBins() {
         val bytes = byteArrayOf(0, 10, 127, 255.toByte())
         val hist = luminanceHistogram(bytes, bins = 4)
-        assertArrayEquals(intArrayOf(2, 0, 1, 1), hist)
+        assertArrayEquals(intArrayOf(2, 1, 0, 1), hist)
     }
 
     @Test
     fun focusPeakingThreshold() {
         val w = 3; val h = 3
-        val luma = intArrayOf(0,0,0, 0,255,0, 0,0,0)
+        // strong horizontal gradient around center: left=0, center=128, right=255
+        val luma = intArrayOf(0,128,255, 0,128,255, 0,128,255)
         val mask = focusPeakingMask(luma, w, h, threshold = 50)
         assertTrue(mask[4])
         assertFalse(mask[0])
