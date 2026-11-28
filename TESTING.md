@@ -16,6 +16,9 @@
 ## Unit Test Coverage Added (Phase 2)
 - `CameraLogicTest`: flash cycle/capability mapping, timer cycle, zoom clamp/presets, EV clamp/format, capture guard.
 
+## Phase 3 Unit Tests (CI)
+- `Phase3LogicTest`: horizon roll/level, burst cycle/guards, histogram, focus peaking threshold, ISO/shutter/focus clamp, WB filter, long exposure capability fallback.
+
 ## Device Tests (NOT TESTED)
 | Test | Status | Notes |
 |---|---|---|

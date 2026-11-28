@@ -15,6 +15,11 @@
 - `feature-gallery`: LUMI VAULT MediaStore gallery.
 - `feature-*` lainnya: scaffold fase berikutnya.
 
+## Phase 3 Notes
+- Advanced features are capability-gated; unsupported controls must be hidden or clearly marked.
+- ImageAnalysis is throttled and should be toggled off when not needed.
+- Long exposure must not be faked with blur; only real hardware-supported paths.
+
 ## Phase 2 Notes
 - Photo capture uses ImageCapture + MediaStore.
 - VIDEO mode is intentionally disabled until real recording is implemented.

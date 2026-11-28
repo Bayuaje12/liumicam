@@ -1,5 +1,20 @@
 # Changelog
 
+## [0.3.0-phase3] - 2026-11-28
+### Added
+- Horizon level overlay using device sensors (lifecycle-aware).
+- Focus peaking basic overlay from ImageAnalysis (toggle, preview-only).
+- Burst mode 3/5/10 sequential ImageCapture (no duplication).
+- Live luminance histogram overlay (throttled, toggle).
+- Pro panel with Camera2 Interop capability-gated ISO/shutter/focus/WB controls and Auto reset.
+- Phase 3 pure logic tests and `docs/PHASE3_REPORT.md`.
+
+### Known Limitations
+- Long exposure dedicated capture mode not fully implemented; no fake blur.
+- Pro/manual features hardware dependent.
+- Focus peaking/histogram need device performance tuning.
+
+
 ## [0.2.0-phase2] - 2026-11-28
 ### Added
 - Flash control (Off/Auto/On) dengan deteksi `hasFlashUnit()`.

@@ -31,9 +31,19 @@ Status legend: IMPLEMENTED (code) / BUILD VERIFIED / UNIT TESTED / DEVICE TESTED
 | Gallery (LUMI VAULT) | IMPLEMENTED | MediaStore foto/video terbaru, preview, share, delete confirm, empty state |
 | Camera mode foundation | PARTIAL | PHOTO aktif; VIDEO disabled "SOON" (belum recording) |
 
-## Not Implemented (Phase 3+)
+## Phase 3 - Advanced Camera
+| Area | Status | Notes |
+|---|---|---|
+| Horizon Level | IMPLEMENTED (code) / UNIT TESTED (logic) | Sensor lifecycle-aware; hardware accuracy varies |
+| Focus Peaking | IMPLEMENTED (basic) / UNIT TESTED (logic) | ImageAnalysis downsampled edge mask; toggle; preview-only |
+| Burst Mode | IMPLEMENTED (code) / UNIT TESTED (logic) | Sequential ImageCapture 3/5/10; no duplication |
+| Live Histogram | IMPLEMENTED (basic) / UNIT TESTED (logic) | 64-bin luminance, throttled; preview-only |
+| Long Exposure | PARTIAL / HARDWARE DEPENDENT | Capability checks present; no fake blur; dedicated capture mode not complete |
+| Pro Camera | IMPLEMENTED (partial) / UNIT TESTED (logic) | ISO/Shutter/Focus/WB via Camera2 Interop when supported; EV retained; reset Auto |
+
+## Not Implemented (Phase 4+)
 - Video recording, slow motion, timelapse, stabilization.
-- Portrait, Night, Pro, Cinematic real implementations.
+- Portrait, Night, Cinematic real implementations.
 - LUMI EDIT, filters, AI object eraser.
 - LUMI COLOR, LUMI SIGNATURE.
 - LUMI AI, full LUMI VAULT, settings persistence/DataStore.
